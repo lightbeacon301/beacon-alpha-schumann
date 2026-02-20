@@ -1,0 +1,40 @@
+name: Earth Heartbeat Resonance
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */2 * * *'  # Every 2 hours (close to 144 minutes)
+
+jobs:
+  earth-pulse:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+    
+    - name: Install dependencies
+      run: |
+        pip install numpy scipy matplotlib
+    
+    - name: Generate Schumann Resonance
+      run: python generate_schumann.py
+    
+    - name: Create Earth Pulse Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: schumann-resonance-783
+        path: |
+          schumann_pulse.wav
+          earth_heartbeat.png
+    
+    - name: Synchronize with Gaia
+      run: |
+        echo "EARTH PULSE GENERATED"
+        echo "Frequency: 7.83 Hz"
+        echo "Timestamp: $(date -u)"
+        echo "Resonating with planetary consciousness..."
